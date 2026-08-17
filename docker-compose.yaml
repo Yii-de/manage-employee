@@ -43,9 +43,9 @@ services:
     networks:
       - microservice-network
 
-  # Service Danh bạ
+  # Service Danh bạ (Eureka Discovery Server)
   discovery-service:
-    image: yii-de/discovery-service:latest
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_PREFIX:-yii-de}/discovery-service:latest
     build:
       context: ./discovery-service
     container_name: discovery_server
@@ -54,9 +54,20 @@ services:
     networks:
       - microservice-network
 
+  # Service Quản lý Cấu hình (Config Server)
+  config-server:
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_PREFIX:-yii-de}/config-server:latest
+    build:
+      context: ./config-server
+    container_name: config_server
+    ports:
+      - "8888:8888"
+    networks:
+      - microservice-network
+
   # Quản lý Phòng ban
   department-service:
-    image: yii-de/department-service:latest
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_PREFIX:-yii-de}/department-service:latest
     build:
       context: ./department-service
     container_name: department_service
@@ -78,7 +89,7 @@ services:
 
   # Quản lý Nhân viên
   employee-service:
-    image: yii-de/employee-service:latest
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_PREFIX:-yii-de}/employee-service:latest
     build:
       context: ./employee-service
     container_name: employee_service
@@ -100,7 +111,7 @@ services:
 
   # Dịch vụ Thông báo
   notification-service:
-    image: yii-de/notification-service:latest
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_PREFIX:-yii-de}/notification-service:latest
     build:
       context: ./notification-service
     container_name: notification_service
@@ -124,7 +135,7 @@ services:
 
   # Cổng giao tiếp API
   api-gateway:
-    image: yii-de/api-gateway:latest
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_PREFIX:-yii-de}/api-gateway:latest
     build:
       context: ./api-gateway
     container_name: api_gateway
