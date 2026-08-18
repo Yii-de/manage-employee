@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  REGISTRY: ghcr.io
+  REGISTRY: ghcr.io=
   IMAGE_PREFIX: ${{ github.repository_owner }}
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Make Gradle Wrapper Executable
-        run: chmod +x ./gradlew
+        run: chmod +x ./gradlew0
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
