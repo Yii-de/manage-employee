@@ -2,50 +2,8 @@
 
 Hệ thống Quản lý Nhân viên và Phòng ban được thiết kế theo kiến trúc **Microservices (Event-Driven & RESTful APIs)** chuẩn doanh nghiệp, tích hợp Service Discovery, Config Server tập trung, API Gateway, cùng với Apache Kafka để đồng bộ dữ liệu asynchronously.
 
----
 
-## 📐 1. Sơ đồ Kiến trúc (Architecture Overview)
-
-```mermaid
-flowchart TD
-    Client[📱 Client / Frontend] -->|HTTP Requests :8080| Gateway[🚪 API Gateway :8080]
-
-    subgraph Service Infrastructure
-        Eureka[🔍 Discovery Service - Eureka :8761]
-        Config[⚙️ Config Server :8888]
-    end
-
-    Gateway -->|Service Discovery| Eureka
-    Gateway -->|Route /api/departments/**| DeptService[🏢 Department Service :8081]
-    Gateway -->|Route /api/employees/**| EmpService[👤 Employee Service :8082]
-    Gateway -->|Route /api/notifications/**| NotifService[🔔 Notification Service :8083]
-
-    DeptService -->|Fetch Config| Config
-    EmpService -->|Fetch Config| Config
-    NotifService -->|Fetch Config| Config
-
-    subgraph Synchronous Communication
-        EmpService -.->|OpenFeign Client| DeptService
-    end
-
-    subgraph Event-Driven Architecture (Kafka Broker)
-        Kafka((⚡ Apache Kafka :9092))
-        DeptService -->|Publish 'department-events'| Kafka
-        Kafka -->|Consume & Cache| EmpService
-        EmpService -->|Publish 'employee-events'| Kafka
-        Kafka -->|Consume & Notify| NotifService
-    end
-
-    subgraph Database Layer
-        DeptService --> MySQL_Dept[(🗄️ department_db)]
-        EmpService --> MySQL_Emp[(🗄️ employee_db + Local Cache)]
-        NotifService --> MySQL_Notif[(🗄️ notification_db)]
-    end
-```
-
----
-
-## 🛠️ 2. Công nghệ & Thư viện (Tech Stack)
+## 🛠️ 1. Công nghệ & Thư viện (Tech Stack)
 
 | Hạng mục | Công nghệ sử dụng |
 |---|---|
@@ -61,7 +19,7 @@ flowchart TD
 
 ---
 
-## ⚙️ 3. Danh sách Microservices & Port Mapping
+## ⚙️ 2. Danh sách Microservices & Port Mapping
 
 | Service Name | Port | Mô tả chức năng |
 |---|---|---|
@@ -76,7 +34,7 @@ flowchart TD
 
 ---
 
-## 📡 4. Luồng xử lý dữ liệu (Event Flow & CQRS Sync)
+## 📡 3. Luồng xử lý dữ liệu (Event Flow & CQRS Sync)
 
 ### 🔴 Luồng 1: Đồng bộ Phòng ban (Department Event Flow)
 1. Khi **`department-service`** tạo/sửa/xóa phòng ban, một sự kiện `DepartmentEvent` (`CREATED`, `UPDATED`, `DELETED`) được đẩy lên Kafka topic `department-events`.
@@ -89,7 +47,7 @@ flowchart TD
 
 ---
 
-## 🚀 5. Hướng dẫn Khởi chạy (Getting Started)
+## 🚀 4. Hướng dẫn Khởi chạy (Getting Started)
 
 ### Yêu cầu môi trường
 * **Java**: JDK 17 trở lên
@@ -145,7 +103,7 @@ docker-compose up -d mysql-db kafka
 
 ---
 
-## 📌 6. Danh sách REST APIs tiêu biểu (Routing qua Gateway :8080)
+## 📌 5. Danh sách REST APIs tiêu biểu (Routing qua Gateway :8080)
 
 ### 🏢 Quản lý Phòng ban (`/api/departments`)
 | Method | Endpoint | Description |
@@ -175,7 +133,7 @@ docker-compose up -d mysql-db kafka
 
 ---
 
-## 📁 7. Cấu trúc Thư mục Dự án
+## 📁 6. Cấu trúc Thư mục Dự án
 
 ```text
 employee-management-microservices/
@@ -192,6 +150,3 @@ employee-management-microservices/
 ```
 
 ---
-
-## 📄 License
-Project này được phát hành dưới bản quyền MIT License.
