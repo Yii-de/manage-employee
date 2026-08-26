@@ -1,7 +1,7 @@
 package com.example.employeeservice.controller;
 
-import com.example.employeeservice.dto.EmployeeRequest;
-import com.example.employeeservice.dto.EmployeeResponse;
+import com.example.common.dto.EmployeeRequest;
+import com.example.common.dto.EmployeeResponse;
 import com.example.employeeservice.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

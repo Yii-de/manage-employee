@@ -30,7 +30,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Make Gradle Wrapper Executable
-        run: chmod +x ./gradlew0
+        run: ./gradlew
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4

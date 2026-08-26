@@ -1,7 +1,7 @@
 package com.example.notificationservice.consumer;
 
-import com.example.notificationservice.dto.NotificationRequest;
-import com.example.notificationservice.event.EmployeeEvent;
+import com.example.common.dto.NotificationRequest;
+import com.example.common.event.EmployeeEvent;
 import com.example.notificationservice.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

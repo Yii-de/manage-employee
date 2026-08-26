@@ -1,16 +1,18 @@
-package com.example.departmentservice.dto;
+package com.example.common.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@AllArgsConstructor
+import java.io.Serializable;
+
+@Data
+@Builder
 @NoArgsConstructor
-public class DepartmentDto {
+@AllArgsConstructor
+public class DepartmentDTO implements Serializable {
     private Long id;
 
     @NotBlank(message = "Tên phòng ban không được để trống")

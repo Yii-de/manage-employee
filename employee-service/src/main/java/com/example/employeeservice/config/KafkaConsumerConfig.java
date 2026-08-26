@@ -1,6 +1,6 @@
 package com.example.employeeservice.config;
 
-import com.example.employeeservice.event.DepartmentEvent;
+import com.example.common.event.DepartmentEvent;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;

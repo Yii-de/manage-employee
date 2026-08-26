@@ -1,6 +1,6 @@
 package com.example.employeeservice.client;
 
-import com.example.employeeservice.dto.DepartmentDTO;
+import com.example.common.dto.DepartmentDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

@@ -1,6 +1,6 @@
 package com.example.employeeservice.consumer;
 
-import com.example.employeeservice.event.DepartmentEvent;
+import com.example.common.event.DepartmentEvent;
 import com.example.employeeservice.model.DepartmentCache;
 import com.example.employeeservice.repository.DepartmentCacheRepository;
 import jakarta.transaction.Transactional;

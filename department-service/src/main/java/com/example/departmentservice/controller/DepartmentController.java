@@ -1,6 +1,6 @@
 package com.example.departmentservice.controller;
 
-import com.example.departmentservice.dto.DepartmentDto;
+import com.example.common.dto.DepartmentDTO;
 import com.example.departmentservice.service.DepartmentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,33 +17,33 @@ public class DepartmentController {
     private final DepartmentService departmentService;
 
     @PostMapping
-    public ResponseEntity<DepartmentDto> createDepartment(@Valid @RequestBody DepartmentDto departmentDto) {
-        DepartmentDto createdDepartment = departmentService.createDepartment(departmentDto);
+    public ResponseEntity<DepartmentDTO> createDepartment(@Valid @RequestBody DepartmentDTO departmentDto) {
+        DepartmentDTO createdDepartment = departmentService.createDepartment(departmentDto);
         return new ResponseEntity<>(createdDepartment, HttpStatus.CREATED);
     }
 
     @GetMapping
-    public ResponseEntity<List<DepartmentDto>> getAllDepartments() {
-        List<DepartmentDto> departments = departmentService.getAllDepartments();
+    public ResponseEntity<List<DepartmentDTO>> getAllDepartments() {
+        List<DepartmentDTO> departments = departmentService.getAllDepartments();
         return ResponseEntity.ok(departments);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<DepartmentDto> getDepartmentById(@PathVariable("id") Long id) {
-        DepartmentDto departmentDto = departmentService.getDepartmentById(id);
+    public ResponseEntity<DepartmentDTO> getDepartmentById(@PathVariable("id") Long id) {
+        DepartmentDTO departmentDto = departmentService.getDepartmentById(id);
         return ResponseEntity.ok(departmentDto);
     }
 
     @GetMapping("/name/{name}")
-    public ResponseEntity<DepartmentDto> getDepartmentByName(@PathVariable("name") String departmentName) {
-        DepartmentDto departmentDto = departmentService.getDepartmentByName(departmentName);
+    public ResponseEntity<DepartmentDTO> getDepartmentByName(@PathVariable("name") String departmentName) {
+        DepartmentDTO departmentDto = departmentService.getDepartmentByName(departmentName);
         return ResponseEntity.ok(departmentDto);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<DepartmentDto> updateDepartment(@PathVariable("id") Long id,
-                                                           @Valid @RequestBody DepartmentDto departmentDto) {
-        DepartmentDto updatedDepartment = departmentService.updateDepartment(id, departmentDto);
+    public ResponseEntity<DepartmentDTO> updateDepartment(@PathVariable("id") Long id,
+                                                           @Valid @RequestBody DepartmentDTO departmentDto) {
+        DepartmentDTO updatedDepartment = departmentService.updateDepartment(id, departmentDto);
         return ResponseEntity.ok(updatedDepartment);
     }
 

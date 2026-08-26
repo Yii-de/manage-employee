@@ -1,7 +1,7 @@
 package com.example.notificationservice.controller;
 
-import com.example.notificationservice.dto.NotificationRequest;
-import com.example.notificationservice.dto.NotificationResponse;
+import com.example.common.dto.NotificationRequest;
+import com.example.common.dto.NotificationResponse;
 import com.example.notificationservice.service.NotificationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
