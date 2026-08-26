@@ -1,8 +1,8 @@
 package com.example.notificationservice.service;
 
-import com.example.notificationservice.dto.NotificationRequest;
-import com.example.notificationservice.dto.NotificationResponse;
-import com.example.notificationservice.exception.ResourceNotFoundException;
+import com.example.common.dto.NotificationRequest;
+import com.example.common.dto.NotificationResponse;
+import com.example.common.exception.ResourceNotFoundException;
 import com.example.notificationservice.model.NotificationLog;
 import com.example.notificationservice.repository.NotificationRepository;
 import lombok.RequiredArgsConstructor;

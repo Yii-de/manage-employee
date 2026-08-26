@@ -1,24 +1,26 @@
-package com.example.employeeservice.dto;
+package com.example.common.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@AllArgsConstructor
+@Data
+@Builder
 @NoArgsConstructor
+@AllArgsConstructor
 public class EmployeeRequest {
     @NotBlank(message = "Tên không được để trống")
     private String name;
 
-    @Email(message = "Sai định dạng email")
     @NotBlank(message = "Email không được để trống")
+    @Email(message = "Sai định dạng email")
     private String email;
 
-    @NotBlank(message = "Tên phòng ban không được để trống")
-    private String departmentName;
+    @NotNull(message = "ID phòng ban không được để trống")
+    private Long departmentId;
 }
+

@@ -1,4 +1,5 @@
 rootProject.name = 'employee-management-microservices'
+include 'common'
 include 'discovery-service'
 include 'employee-service'
 include 'api-gateway'

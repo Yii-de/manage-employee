@@ -1,9 +1,9 @@
 package com.example.departmentservice.service;
 
-import com.example.departmentservice.dto.DepartmentDto;
-import com.example.departmentservice.event.DepartmentEvent;
-import com.example.departmentservice.exception.BadRequestException;
-import com.example.departmentservice.exception.ResourceNotFoundException;
+import com.example.common.dto.DepartmentDTO;
+import com.example.common.event.DepartmentEvent;
+import com.example.common.exception.BadRequestException;
+import com.example.common.exception.ResourceNotFoundException;
 import com.example.departmentservice.mapper.DepartmentMapper;
 import com.example.departmentservice.model.Department;
 import com.example.departmentservice.producer.DepartmentProducer;
@@ -23,7 +23,7 @@ public class DepartmentService {
     private final DepartmentMapper departmentMapper;
     private final DepartmentProducer departmentProducer;
 
-    public DepartmentDto createDepartment(DepartmentDto departmentDto) {
+    public DepartmentDTO createDepartment(DepartmentDTO departmentDto) {
         if (departmentRepository.existsByDepartmentName(departmentDto.getDepartmentName())) {
             throw new BadRequestException("Phòng ban với tên '" + departmentDto.getDepartmentName() + "' đã tồn tại!");
         }
@@ -41,27 +41,27 @@ public class DepartmentService {
     }
 
     @Transactional(readOnly = true)
-    public List<DepartmentDto> getAllDepartments() {
+    public List<DepartmentDTO> getAllDepartments() {
         return departmentRepository.findAll().stream()
                 .map(departmentMapper::mapToDto)
                 .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
-    public DepartmentDto getDepartmentById(Long id) {
+    public DepartmentDTO getDepartmentById(Long id) {
         Department department = departmentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy phòng ban với ID: " + id));
         return departmentMapper.mapToDto(department);
     }
 
     @Transactional(readOnly = true)
-    public DepartmentDto getDepartmentByName(String departmentName) {
+    public DepartmentDTO getDepartmentByName(String departmentName) {
         Department department = departmentRepository.findByDepartmentName(departmentName)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy phòng ban với tên: " + departmentName));
         return departmentMapper.mapToDto(department);
     }
 
-    public DepartmentDto updateDepartment(Long id, DepartmentDto departmentDto) {
+    public DepartmentDTO updateDepartment(Long id, DepartmentDTO departmentDto) {
         Department existingDepartment = departmentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy phòng ban với ID: " + id));
 

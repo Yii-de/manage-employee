@@ -1,6 +1,6 @@
 package com.example.departmentservice.producer;
 
-import com.example.departmentservice.event.DepartmentEvent;
+import com.example.common.event.DepartmentEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
